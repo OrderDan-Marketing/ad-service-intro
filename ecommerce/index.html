@@ -33,15 +33,22 @@
   }
   .wrap{max-width:880px;margin:0 auto;padding:64px 36px 80px;}
 
-  /* Header */
-  .head{position:relative;padding-bottom:34px;margin-bottom:48px;border-bottom:2px solid var(--ink);}
+  /* Header(與首頁一致:置中) */
+  .head{padding-top:24px;padding-bottom:34px;margin-bottom:48px;border-bottom:2px solid var(--ink);text-align:center;}
   .eyebrow{
+    display:inline-block;
+    font-size:17px;letter-spacing:.42em;text-transform:uppercase;
+    color:var(--accent);font-weight:700;
+    border:1.5px solid var(--accent);border-radius:100px;
+    padding:10px 32px;margin-bottom:18px;
+  }
+  .kicker{
     font-size:12px;letter-spacing:.42em;text-transform:uppercase;
     color:var(--accent);font-weight:700;margin-bottom:14px;
   }
-  .page-links{display:flex;gap:28px;margin-bottom:22px;}
+  .page-links{display:flex;justify-content:center;gap:32px;margin-bottom:30px;}
   .page-links a{
-    text-decoration:none;color:var(--ink-soft);font-size:15.5px;letter-spacing:.08em;
+    text-decoration:none;color:var(--ink-soft);font-size:16px;letter-spacing:.08em;
     padding-bottom:4px;border-bottom:2px solid transparent;
     transition:color .15s ease,border-color .15s ease;
   }
@@ -53,10 +60,10 @@
   }
   h1 .sub{display:block;font-size:.42em;font-weight:500;color:var(--ink-soft);letter-spacing:.18em;margin-top:14px;}
   .head .mark{
-    position:absolute;top:4px;right:0;width:54px;height:54px;
+    position:absolute;top:88px;right:40px;width:56px;height:56px;
     border:2px solid var(--gold);border-radius:50%;
     display:flex;align-items:center;justify-content:center;
-    font-family:'Noto Serif TC',serif;font-weight:900;font-size:22px;color:var(--gold);
+    font-family:'Noto Serif TC',serif;font-weight:900;font-size:23px;color:var(--gold);
   }
 
   /* Fee band */
@@ -130,12 +137,16 @@
     font-size:12.5px;color:var(--ink-soft);letter-spacing:.04em;}
   footer .brand{font-family:'Noto Serif TC',serif;font-weight:700;color:var(--ink);}
 
+  @media(max-width:640px){
+    .wrap{padding-top:56px;}
+    .head{padding-top:0;}
+    .head .mark{display:none;}
+  }
   @media(max-width:560px){
-    .wrap{padding:44px 20px 60px;}
+    .wrap{padding:56px 20px 60px;}
     .kpi{grid-template-columns:1fr;}
     .fee{padding:24px;}
     .fee .big{font-size:38px;}
-    .head .mark{display:none;}
   }
   @media print{
     body{background:#fff;}
@@ -148,11 +159,12 @@
 
   <header class="head">
     <div class="mark">廣</div>
-    <div class="eyebrow">Performance Advertising · Service Scope</div>
+    <span class="eyebrow">Digital Marketing</span>
     <div class="page-links">
       <a href="/">首頁</a>
       <a href="/ecommerce/" class="active">電商投放服務</a>
     </div>
+    <div class="kicker">Performance Advertising · Service Scope</div>
     <h1>廣告投放服務對焦表
       <span class="sub">以「素材切角 × 精準 TA」為核心的成效投放</span>
     </h1>

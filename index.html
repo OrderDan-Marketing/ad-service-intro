@@ -176,10 +176,9 @@
   .p-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(22,20,15,.08);}
   .p-card:hover::after{opacity:1;}
   .p-ind{
-    font-size:11px;letter-spacing:.24em;font-weight:700;
-    color:var(--accent);text-transform:uppercase;margin-bottom:6px;
+    font-family:'Noto Serif TC',serif;font-weight:700;
+    font-size:19px;line-height:1.45;color:var(--ink);margin-bottom:12px;
   }
-  .p-client{font-family:'Noto Serif TC',serif;font-weight:700;font-size:16.5px;line-height:1.45;margin-bottom:12px;}
   .p-tags{display:flex;flex-wrap:wrap;gap:6px;}
   .ch{font-size:11.5px;font-weight:500;padding:3px 10px;border-radius:100px;}
   .ch.fb{background:rgba(66,103,178,.12);color:#33568f;}
@@ -188,6 +187,11 @@
   .ch.seo{background:rgba(166,130,44,.16);color:#7d6120;}
   .ch.web{background:rgba(107,63,160,.1);color:#5c3689;}
   .ch.ec{background:rgba(200,110,20,.12);color:#8f5410;}
+  @media(max-width:640px){
+    .portfolio-grid{grid-template-columns:repeat(2,1fr);gap:10px;}
+    .p-card{padding:16px 14px;}
+    .p-ind{font-size:17px;}
+  }
 
   /* ── CTA ── */
   .cta{
@@ -345,8 +349,7 @@
     <div class="portfolio-grid">
 
       <div class="p-card" data-tags="google seo web">
-        <div class="p-ind">看護長照</div>
-        <div class="p-client">順心 / 恆愛 / 優善 / 晴美 / 仁安 / 力威 / 久伴 / 長安</div>
+        <div class="p-ind">看護業</div>
         <div class="p-tags">
           <span class="ch google">Google Ads</span>
           <span class="ch seo">SEO</span>
@@ -354,18 +357,18 @@
         </div>
       </div>
 
-      <div class="p-card" data-tags="fb google">
+      <div class="p-card" data-tags="fb google web seo">
         <div class="p-ind">室內設計</div>
-        <div class="p-client">萬寶隆空間設計</div>
         <div class="p-tags">
           <span class="ch fb">Facebook Ads</span>
           <span class="ch google">Google Ads</span>
+          <span class="ch web">網站設計</span>
+          <span class="ch seo">SEO</span>
         </div>
       </div>
 
       <div class="p-card" data-tags="fb google">
-        <div class="p-ind">餐飲食品</div>
-        <div class="p-client">全國麗園 尋鮮坊</div>
+        <div class="p-ind">餐飲業</div>
         <div class="p-tags">
           <span class="ch fb">Facebook Ads</span>
           <span class="ch google">Google Ads</span>
@@ -373,8 +376,7 @@
       </div>
 
       <div class="p-card" data-tags="ecops google">
-        <div class="p-ind">餐飲飯店</div>
-        <div class="p-client">全國麗園</div>
+        <div class="p-ind">冷凍食品</div>
         <div class="p-tags">
           <span class="ch ec">電商通路運營</span>
           <span class="ch google">Google Ads</span>
@@ -383,15 +385,13 @@
 
       <div class="p-card" data-tags="fb">
         <div class="p-ind">餐飲聯盟平台</div>
-        <div class="p-client">JTK 揪攤集</div>
         <div class="p-tags">
           <span class="ch fb">Facebook Ads</span>
         </div>
       </div>
 
       <div class="p-card" data-tags="fb">
-        <div class="p-ind">裂變行銷系統</div>
-        <div class="p-client">Mecango Line CRM 系統</div>
+        <div class="p-ind">LINE會員行銷系統商</div>
         <div class="p-tags">
           <span class="ch fb">Facebook Ads</span>
         </div>
@@ -399,7 +399,6 @@
 
       <div class="p-card" data-tags="shorts fb">
         <div class="p-ind">運動時尚</div>
-        <div class="p-client">Avant-Golf 雅凡高爾夫</div>
         <div class="p-tags">
           <span class="ch ig">短影音</span>
           <span class="ch fb">Facebook Ads</span>
@@ -408,7 +407,6 @@
 
       <div class="p-card" data-tags="fb">
         <div class="p-ind">個人IP行銷</div>
-        <div class="p-client">房仲代操</div>
         <div class="p-tags">
           <span class="ch fb">Facebook Ads</span>
         </div>
@@ -416,7 +414,6 @@
 
       <div class="p-card" data-tags="fb">
         <div class="p-ind">健身產業</div>
-        <div class="p-client">麋鹿健身</div>
         <div class="p-tags">
           <span class="ch fb">Facebook Ads</span>
         </div>
@@ -424,15 +421,13 @@
 
       <div class="p-card" data-tags="fb">
         <div class="p-ind">交友服務</div>
-        <div class="p-client">圈出新戀情 / 心跳配對 MatchUp</div>
         <div class="p-tags">
           <span class="ch fb">Facebook Ads</span>
         </div>
       </div>
 
       <div class="p-card" data-tags="fb google">
-        <div class="p-ind">電商零售</div>
-        <div class="p-client">財神小舖</div>
+        <div class="p-ind">宗教日用品</div>
         <div class="p-tags">
           <span class="ch fb">Facebook Ads</span>
           <span class="ch google">Google Ads</span>
@@ -440,8 +435,7 @@
       </div>
 
       <div class="p-card" data-tags="fb google">
-        <div class="p-ind">電商零售</div>
-        <div class="p-client">KUDONG 酷凍</div>
+        <div class="p-ind">零食</div>
         <div class="p-tags">
           <span class="ch fb">Facebook Ads</span>
           <span class="ch google">Google Ads</span>
@@ -449,16 +443,14 @@
       </div>
 
       <div class="p-card" data-tags="fb">
-        <div class="p-ind">電商零售</div>
-        <div class="p-client">三劍客歐陸嚴選</div>
+        <div class="p-ind">玩偶</div>
         <div class="p-tags">
           <span class="ch fb">Facebook Ads</span>
         </div>
       </div>
 
       <div class="p-card" data-tags="fb">
-        <div class="p-ind">美髮髮品</div>
-        <div class="p-client">Helen Seward / 婕妮雅</div>
+        <div class="p-ind">護髮用品(頭皮管理)</div>
         <div class="p-tags">
           <span class="ch fb">Facebook Ads</span>
         </div>
@@ -466,7 +458,6 @@
 
       <div class="p-card" data-tags="google">
         <div class="p-ind">金融貸款</div>
-        <div class="p-client">玥鋒理財</div>
         <div class="p-tags">
           <span class="ch google">Google Ads</span>
         </div>
@@ -474,7 +465,6 @@
 
       <div class="p-card" data-tags="google seo">
         <div class="p-ind">太陽能儲能</div>
-        <div class="p-client">築能太陽能</div>
         <div class="p-tags">
           <span class="ch google">Google Ads</span>
           <span class="ch seo">SEO</span>
@@ -483,15 +473,27 @@
 
       <div class="p-card" data-tags="fb">
         <div class="p-ind">音樂工作室</div>
-        <div class="p-client">悉尼音樂工作室</div>
         <div class="p-tags">
           <span class="ch fb">Facebook Ads</span>
         </div>
       </div>
 
       <div class="p-card" data-tags="fb">
-        <div class="p-ind">網紅經紀</div>
-        <div class="p-client">55GO</div>
+        <div class="p-ind">母嬰用品</div>
+        <div class="p-tags">
+          <span class="ch fb">Facebook Ads</span>
+        </div>
+      </div>
+
+      <div class="p-card" data-tags="fb">
+        <div class="p-ind">幼兒園</div>
+        <div class="p-tags">
+          <span class="ch fb">Facebook Ads</span>
+        </div>
+      </div>
+
+      <div class="p-card" data-tags="fb">
+        <div class="p-ind">寢具床墊</div>
         <div class="p-tags">
           <span class="ch fb">Facebook Ads</span>
         </div>
@@ -499,19 +501,9 @@
 
       <div class="p-card" data-tags="seo web">
         <div class="p-ind">人力仲介</div>
-        <div class="p-client">中豪人力仲介</div>
         <div class="p-tags">
           <span class="ch seo">SEO</span>
           <span class="ch web">網站設計</span>
-        </div>
-      </div>
-
-      <div class="p-card" data-tags="web seo">
-        <div class="p-ind">室內設計</div>
-        <div class="p-client">品家設計</div>
-        <div class="p-tags">
-          <span class="ch web">網站設計</span>
-          <span class="ch seo">SEO</span>
         </div>
       </div>
 

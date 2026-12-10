@@ -224,6 +224,53 @@
     font-size:18px;line-height:1.45;color:var(--ink);text-wrap:balance;
   }
   .w-desc{font-size:14.5px;color:var(--ink-soft);line-height:1.7;margin-top:4px;}
+  a.w-card{display:block;text-decoration:none;color:inherit;}
+  .w-url{font-size:13.5px;font-weight:700;letter-spacing:.06em;color:var(--accent);margin-top:8px;}
+  a.w-card:hover .w-url{text-decoration:underline;text-underline-offset:3px;}
+  a.w-card:focus-visible,button.w-shot:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  button.w-shot{
+    display:block;width:100%;margin:0;padding:0;font:inherit;color:inherit;
+    border:0;border-bottom:1px solid var(--line);border-radius:0;
+    -webkit-appearance:none;appearance:none;cursor:zoom-in;
+  }
+  .w-zoom-hint{
+    position:absolute;right:10px;bottom:10px;
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:12.5px;font-weight:500;letter-spacing:.08em;line-height:1;
+    padding:6px 11px;border-radius:100px;
+    background:rgba(22,20,15,.78);color:#fff;border:1px solid rgba(255,255,255,.28);
+    pointer-events:none;transition:background .18s ease;
+  }
+  button.w-shot:hover .w-zoom-hint{background:var(--accent);}
+
+  /* ── Lightbox(作品圖放大) ── */
+  .lb{position:fixed;inset:0;z-index:1000;display:none;background:rgba(22,20,15,.95);}
+  .lb.open{display:block;}
+  .lb-stage{position:absolute;inset:0;overflow:auto;display:flex;padding:76px 3vw 64px;}
+  .lb-stage img{
+    display:block;flex:0 0 auto;margin:auto;
+    width:auto;height:auto;max-width:100%;max-height:100%;
+  }
+  .lb.can-zoom .lb-stage img{cursor:zoom-in;}
+  .lb.zoomed .lb-stage img{max-width:none;max-height:none;cursor:zoom-out;}
+  .lb-bar{position:fixed;top:14px;right:14px;z-index:1001;display:flex;gap:10px;align-items:center;}
+  .lb-bar button{
+    height:48px;border-radius:100px;cursor:pointer;
+    font-family:'Noto Sans TC',sans-serif;color:#fff;
+    background:rgba(22,20,15,.78);border:1.5px solid rgba(255,255,255,.55);
+    transition:background .15s ease,border-color .15s ease;
+  }
+  .lb-bar button:hover{background:var(--accent);border-color:var(--accent);}
+  .lb-bar button:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+  .lb-size{display:none;padding:0 20px;font-size:14.5px;font-weight:500;letter-spacing:.06em;}
+  .lb.can-zoom .lb-size{display:inline-block;}
+  .lb-close{width:48px;padding:0;font-size:26px;line-height:1;}
+  .lb-title{
+    position:fixed;left:0;right:0;bottom:0;z-index:1001;
+    padding:22px 20px 16px;text-align:center;pointer-events:none;
+    font-family:'Noto Serif TC',serif;font-weight:700;font-size:16px;color:#fff;
+    background:linear-gradient(rgba(22,20,15,0),rgba(22,20,15,.9));
+  }
   @media(max-width:640px){
     .w-grid{gap:10px;}
     .w-grid.cols-3{
@@ -238,9 +285,14 @@
     .w-cap{padding:12px 14px 14px;}
     .w-name{font-size:16.5px;}
     .w-desc{font-size:14px;}
+    .w-url{font-size:13px;margin-top:6px;}
+    .w-zoom-hint{right:8px;bottom:8px;font-size:12px;padding:5px 10px;}
+    .lb-stage{padding:76px 12px 64px;}
+    .lb-title{font-size:15px;}
   }
   @media print{
     .w-card{break-inside:avoid;}
+    .w-zoom-hint{display:none;}
     .w-card:hover{transform:none;box-shadow:none;}
   }
 
@@ -596,18 +648,18 @@
     <p class="sec-lede">自動化系統與形象網站的成品畫面</p>
 
     <div class="w-group">
-      <div class="w-label">n8n 自動化</div>
+      <div class="w-label">自動化系統建置</div>
       <div class="w-grid cols-3">
         <figure class="w-card">
-          <div class="w-shot" style="background:#2d2e2e;"><img src="assets/works/n8n-ad-report.png" alt="廣告績效自動回報系統的 n8n 流程畫面" width="1264" height="632" loading="lazy" decoding="async"></div>
+          <button type="button" class="w-shot w-zoom" style="background:#2d2e2e;" data-title="廣告績效自動回報系統" aria-label="放大檢視:廣告績效自動回報系統"><img src="assets/works/n8n-ad-report.png" alt="廣告績效自動回報系統的 n8n 流程畫面" width="1264" height="632" loading="lazy" decoding="async"><span class="w-zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg>放大</span></button>
           <figcaption class="w-cap"><div class="w-name">廣告績效自動回報系統</div></figcaption>
         </figure>
         <figure class="w-card">
-          <div class="w-shot" style="background:#2d2e2e;"><img src="assets/works/n8n-fb-ad-publish.png" alt="臉書廣告自動發布輔助系統的 n8n 流程畫面" width="976" height="640" loading="lazy" decoding="async"></div>
+          <button type="button" class="w-shot w-zoom" style="background:#2d2e2e;" data-title="臉書廣告自動發布輔助系統" aria-label="放大檢視:臉書廣告自動發布輔助系統"><img src="assets/works/n8n-fb-ad-publish.png" alt="臉書廣告自動發布輔助系統的 n8n 流程畫面" width="976" height="640" loading="lazy" decoding="async"><span class="w-zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg>放大</span></button>
           <figcaption class="w-cap"><div class="w-name">臉書廣告自動發布輔助系統</div></figcaption>
         </figure>
         <figure class="w-card">
-          <div class="w-shot" style="background:#2d2e2e;"><img src="assets/works/n8n-auto-mail.png" alt="自動寄信模板的 n8n 流程畫面" width="1058" height="128" loading="lazy" decoding="async"></div>
+          <button type="button" class="w-shot w-zoom" style="background:#2d2e2e;" data-title="自動寄信模板" aria-label="放大檢視:自動寄信模板"><img src="assets/works/n8n-auto-mail.png" alt="自動寄信模板的 n8n 流程畫面" width="1058" height="128" loading="lazy" decoding="async"><span class="w-zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg>放大</span></button>
           <figcaption class="w-cap"><div class="w-name">自動寄信模板</div></figcaption>
         </figure>
       </div>
@@ -616,17 +668,21 @@
     <div class="w-group">
       <div class="w-label">形象網站設計</div>
       <div class="w-grid cols-2">
-        <figure class="w-card">
+        <a class="w-card" href="https://zhonghao-manpower.com/" target="_blank" rel="noopener">
           <div class="w-shot logo"><img src="assets/works/web-zhonghao.png" alt="中豪人力仲介形象網站" width="960" height="673" loading="lazy" decoding="async"></div>
-          <figcaption class="w-cap">
+          <div class="w-cap">
             <div class="w-name">中豪人力仲介</div>
             <div class="w-desc">公司及服務介紹、政府法規即時資料更新、SEO搜尋優化</div>
-          </figcaption>
-        </figure>
-        <figure class="w-card">
+            <div class="w-url">官方網站<span aria-hidden="true"> ↗</span></div>
+          </div>
+        </a>
+        <a class="w-card" href="https://pinjia-interiordesign.com/" target="_blank" rel="noopener">
           <div class="w-shot logo"><img src="assets/works/web-pinjia.png" alt="品家室內裝修設計形象網站" width="1019" height="579" loading="lazy" decoding="async"></div>
-          <figcaption class="w-cap"><div class="w-name">品家室內裝修設計</div></figcaption>
-        </figure>
+          <div class="w-cap">
+            <div class="w-name">品家室內裝修設計</div>
+            <div class="w-url">官方網站<span aria-hidden="true"> ↗</span></div>
+          </div>
+        </a>
       </div>
     </div>
   </div>
@@ -676,6 +732,73 @@
       card.style.display = show ? '' : 'none';
     });
   }));
+
+  // 作品圖放大檢視
+  (function(){
+    const zoomBtns = document.querySelectorAll('.w-zoom');
+    if (!zoomBtns.length) return;
+    const lb = document.createElement('div');
+    lb.className = 'lb';
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-label', '作品圖放大檢視');
+    lb.innerHTML =
+      '<div class="lb-stage"><img alt=""></div>' +
+      '<div class="lb-bar"><button type="button" class="lb-size">原尺寸</button>' +
+      '<button type="button" class="lb-close" aria-label="關閉">×</button></div>' +
+      '<div class="lb-title"></div>';
+    document.body.appendChild(lb);
+    const stage = lb.querySelector('.lb-stage');
+    const big = stage.querySelector('img');
+    const sizeBtn = lb.querySelector('.lb-size');
+    const closeBtn = lb.querySelector('.lb-close');
+    const titleEl = lb.querySelector('.lb-title');
+    let lastFocus = null;
+
+    function setZoom(on){
+      lb.classList.toggle('zoomed', on);
+      sizeBtn.textContent = on ? '符合畫面' : '原尺寸';
+      stage.scrollTo(0, 0);
+    }
+    function refresh(){
+      lb.classList.remove('zoomed');
+      lb.classList.toggle('can-zoom', big.naturalWidth > big.clientWidth + 1);
+      setZoom(false);
+    }
+    function openLb(btn){
+      const src = btn.querySelector('img');
+      lastFocus = btn;
+      titleEl.textContent = btn.dataset.title || '';
+      big.alt = src.alt;
+      lb.classList.remove('zoomed', 'can-zoom');
+      lb.classList.add('open');
+      document.documentElement.style.overflow = 'hidden';
+      big.onload = refresh;
+      big.src = src.currentSrc || src.src;
+      if (big.complete && big.naturalWidth) refresh();
+      closeBtn.focus();
+    }
+    function closeLb(){
+      lb.classList.remove('open', 'zoomed', 'can-zoom');
+      document.documentElement.style.overflow = '';
+      big.onload = null;
+      big.removeAttribute('src');
+      if (lastFocus) lastFocus.focus();
+    }
+    zoomBtns.forEach(b => b.addEventListener('click', () => openLb(b)));
+    closeBtn.addEventListener('click', closeLb);
+    sizeBtn.addEventListener('click', () => setZoom(!lb.classList.contains('zoomed')));
+    big.addEventListener('click', () => {
+      if (lb.classList.contains('can-zoom')) setZoom(!lb.classList.contains('zoomed'));
+    });
+    stage.addEventListener('click', e => { if (e.target === stage) closeLb(); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && lb.classList.contains('open')) closeLb();
+    });
+    window.addEventListener('resize', () => {
+      if (lb.classList.contains('open') && big.naturalWidth) refresh();
+    });
+  })();
 </script>
 
 </body>

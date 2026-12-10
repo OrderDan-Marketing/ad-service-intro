@@ -194,6 +194,56 @@
     .p-ind{font-size:17px;}
   }
 
+  /* ── Works(作品範例) ── */
+  .w-group + .w-group{margin-top:34px;}
+  .w-label{
+    display:flex;align-items:center;gap:14px;
+    font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--gold);
+    margin-bottom:14px;
+  }
+  .w-label::after{content:'';flex:1;height:1px;background:var(--line);}
+  .w-grid{display:grid;gap:16px;}
+  .w-grid.cols-3{grid-template-columns:repeat(3,1fr);}
+  .w-grid.cols-2{grid-template-columns:repeat(2,1fr);}
+  .w-card{
+    background:var(--card);border:1px solid var(--line);border-radius:4px;
+    overflow:hidden;margin:0;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .w-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(22,20,15,.08);}
+  .w-shot{position:relative;aspect-ratio:2/1;background:#fff;border-bottom:1px solid var(--line);}
+  .w-shot img{
+    position:absolute;inset:12px;display:block;
+    width:calc(100% - 24px);height:calc(100% - 24px);object-fit:contain;
+  }
+  .w-shot.logo{aspect-ratio:5/2;}
+  .w-shot.logo img{inset:22px;width:calc(100% - 44px);height:calc(100% - 44px);}
+  .w-cap{padding:14px 18px 16px;}
+  .w-name{
+    font-family:'Noto Serif TC',serif;font-weight:700;
+    font-size:18px;line-height:1.45;color:var(--ink);text-wrap:balance;
+  }
+  .w-desc{font-size:14.5px;color:var(--ink-soft);line-height:1.7;margin-top:4px;}
+  @media(max-width:640px){
+    .w-grid{gap:10px;}
+    .w-grid.cols-3{
+      display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
+      margin:0 -20px;padding:0 20px 6px;scroll-padding:0 20px;
+      -webkit-overflow-scrolling:touch;scrollbar-width:none;
+    }
+    .w-grid.cols-3::-webkit-scrollbar{display:none;}
+    .w-grid.cols-3 .w-card{flex:0 0 84%;scroll-snap-align:center;}
+    .w-shot.logo{aspect-ratio:4/3;}
+    .w-shot.logo img{inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);}
+    .w-cap{padding:12px 14px 14px;}
+    .w-name{font-size:16.5px;}
+    .w-desc{font-size:14px;}
+  }
+  @media print{
+    .w-card{break-inside:avoid;}
+    .w-card:hover{transform:none;box-shadow:none;}
+  }
+
   /* ── CTA ── */
   .cta{
     margin:24px 0 0;padding:56px 40px;text-align:center;
@@ -530,6 +580,54 @@
         </div>
       </div>
 
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════ 作品範例 ════════════════════════ -->
+<section class="section" style="padding-top:0;">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <span class="rule"></span>
+      <span class="sec-num">03</span>
+      <span class="sec-title">作品範例</span>
+      <span class="rule"></span>
+    </div>
+    <p class="sec-lede">自動化系統與形象網站的成品畫面</p>
+
+    <div class="w-group">
+      <div class="w-label">n8n 自動化</div>
+      <div class="w-grid cols-3">
+        <figure class="w-card">
+          <div class="w-shot" style="background:#2d2e2e;"><img src="assets/works/n8n-ad-report.png" alt="廣告績效自動回報系統的 n8n 流程畫面" width="1264" height="632" loading="lazy" decoding="async"></div>
+          <figcaption class="w-cap"><div class="w-name">廣告績效自動回報系統</div></figcaption>
+        </figure>
+        <figure class="w-card">
+          <div class="w-shot" style="background:#2d2e2e;"><img src="assets/works/n8n-fb-ad-publish.png" alt="臉書廣告自動發布輔助系統的 n8n 流程畫面" width="976" height="640" loading="lazy" decoding="async"></div>
+          <figcaption class="w-cap"><div class="w-name">臉書廣告自動發布輔助系統</div></figcaption>
+        </figure>
+        <figure class="w-card">
+          <div class="w-shot" style="background:#2d2e2e;"><img src="assets/works/n8n-auto-mail.png" alt="自動寄信模板的 n8n 流程畫面" width="1058" height="128" loading="lazy" decoding="async"></div>
+          <figcaption class="w-cap"><div class="w-name">自動寄信模板</div></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="w-group">
+      <div class="w-label">形象網站設計</div>
+      <div class="w-grid cols-2">
+        <figure class="w-card">
+          <div class="w-shot logo"><img src="assets/works/web-zhonghao.png" alt="中豪人力仲介形象網站" width="960" height="673" loading="lazy" decoding="async"></div>
+          <figcaption class="w-cap">
+            <div class="w-name">中豪人力仲介</div>
+            <div class="w-desc">公司及服務介紹、政府法規即時資料更新、SEO搜尋優化</div>
+          </figcaption>
+        </figure>
+        <figure class="w-card">
+          <div class="w-shot logo"><img src="assets/works/web-pinjia.png" alt="品家室內裝修設計形象網站" width="1019" height="579" loading="lazy" decoding="async"></div>
+          <figcaption class="w-cap"><div class="w-name">品家室內裝修設計</div></figcaption>
+        </figure>
+      </div>
     </div>
   </div>
 </section>

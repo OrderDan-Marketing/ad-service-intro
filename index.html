@@ -194,6 +194,51 @@
     .p-ind{font-size:17px;}
   }
 
+  /* ── Placements(核心服務:廣告版位) ── */
+  .sec-title.st-wrap{text-align:center;}
+  .sec-title .st-part{display:inline-block;}
+  .pl-group + .pl-group{margin-top:38px;}
+  .pl-head{
+    display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;
+    padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid var(--line);
+  }
+  .pl-name{font-family:'Noto Serif TC',serif;font-weight:700;font-size:clamp(21px,2.4vw,26px);line-height:1.3;}
+  .pl-goal{display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
+  .pl-goal-k{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--gold);margin-right:2px;}
+  .pl-grid{display:flex;gap:14px;align-items:stretch;}
+  .pl-col{
+    flex:var(--ar) 1 0%;min-width:0;
+    display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+  }
+  .pl-shot{
+    display:block;width:100%;margin:0;padding:0;font:inherit;color:inherit;
+    background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;
+    -webkit-appearance:none;appearance:none;cursor:zoom-in;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .pl-shot img{display:block;width:100%;height:auto;}
+  .pl-shot:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  @media(hover:hover){
+    .pl-shot:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(22,20,15,.08);}
+  }
+  @media(max-width:640px){
+    .pl-group + .pl-group{margin-top:30px;}
+    .pl-grid{
+      gap:10px;overflow-x:auto;scroll-snap-type:x proximity;
+      margin:0 -20px;padding:4px 20px 6px;scroll-padding:0 20px;
+      -webkit-overflow-scrolling:touch;scrollbar-width:none;
+    }
+    .pl-grid::-webkit-scrollbar{display:none;}
+    .pl-col{
+      flex:0 0 auto;height:320px;width:calc(320px * var(--ar));
+      gap:10px;scroll-snap-align:start;
+    }
+  }
+  @media print{
+    .pl-shot{break-inside:avoid;}
+    .pl-shot:hover{transform:none;box-shadow:none;}
+  }
+
   /* ── Works(作品範例) ── */
   .w-group + .w-group{margin-top:34px;}
   .w-label{
@@ -362,12 +407,63 @@
   </div>
 </header>
 
-<!-- ════════════════════════ 服務流程 01–05 ════════════════════════ -->
+<!-- ════════════════════════ 核心服務:成效型廣告投放 ════════════════════════ -->
 <section class="section">
   <div class="wrap reveal">
     <div class="sec-head">
       <span class="rule"></span>
       <span class="sec-num">01</span>
+      <span class="sec-title st-wrap"><span class="st-part">核心服務</span> <span class="st-part">成效型廣告投放</span></span>
+      <span class="rule"></span>
+    </div>
+    <p class="sec-lede">橘框標示廣告出現的位置，點圖可放大</p>
+
+    <div class="pl-group">
+      <div class="pl-head">
+        <div class="pl-name">Facebook 廣告</div>
+        <div class="pl-goal"><span class="pl-goal-k">目的</span><span class="tag">逛網站</span><span class="tag">傳訊息</span><span class="tag">填表單</span></div>
+      </div>
+      <div class="pl-grid">
+        <div class="pl-col" style="--ar:0.5434;">
+          <button type="button" class="pl-shot w-zoom" data-title="Facebook 廣告" aria-label="放大檢視:Facebook 貼文，粉專名稱下方標示「贊助」"><img src="assets/placements/meta-1.jpg" alt="Facebook 貼文，粉專名稱下方標示「贊助」" width="714" height="435" loading="lazy" decoding="async"></button>
+          <button type="button" class="pl-shot w-zoom" data-title="Facebook 廣告" aria-label="放大檢視:Threads 貼文，帳號名稱旁標示「贊助」"><img src="assets/placements/meta-2.jpg" alt="Threads 貼文，帳號名稱旁標示「贊助」" width="717" height="808" loading="lazy" decoding="async"></button>
+        </div>
+        <div class="pl-col" style="--ar:0.8356;">
+          <button type="button" class="pl-shot w-zoom" data-title="Facebook 廣告" aria-label="放大檢視:Instagram 影片縮圖牆，其中一格標示「贊助」"><img src="assets/placements/meta-3.jpg" alt="Instagram 影片縮圖牆，其中一格標示「贊助」" width="1032" height="1235" loading="lazy" decoding="async"></button>
+        </div>
+        <div class="pl-col" style="--ar:0.5835;">
+          <button type="button" class="pl-shot w-zoom" data-title="Facebook 廣告" aria-label="放大檢視:Instagram 影片貼文，帳號名稱下方標示「贊助」"><img src="assets/placements/meta-4.jpg" alt="Instagram 影片貼文，帳號名稱下方標示「贊助」" width="842" height="1443" loading="lazy" decoding="async"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pl-group">
+      <div class="pl-head">
+        <div class="pl-name">Google 廣告</div>
+        <div class="pl-goal"><span class="pl-goal-k">目的</span><span class="tag">逛網站</span><span class="tag">打電話</span></div>
+      </div>
+      <div class="pl-grid">
+        <div class="pl-col" style="--ar:0.5317;">
+          <button type="button" class="pl-shot w-zoom" data-title="Google 廣告" aria-label="放大檢視:新聞網站文章中的影片廣告"><img src="assets/placements/google-1.jpg" alt="新聞網站文章中的影片廣告" width="663" height="1247" loading="lazy" decoding="async"></button>
+        </div>
+        <div class="pl-col" style="--ar:0.6642;">
+          <button type="button" class="pl-shot w-zoom" data-title="Google 廣告" aria-label="放大檢視:新聞列表中間的圖片廣告"><img src="assets/placements/google-2.jpg" alt="新聞列表中間的圖片廣告" width="823" height="1239" loading="lazy" decoding="async"></button>
+        </div>
+        <div class="pl-col" style="--ar:0.9703;">
+          <button type="button" class="pl-shot w-zoom" data-title="Google 廣告" aria-label="放大檢視:Google 搜尋結果頁的贊助商搜尋結果"><img src="assets/placements/google-3.jpg" alt="Google 搜尋結果頁的贊助商搜尋結果" width="1289" height="685" loading="lazy" decoding="async"></button>
+          <button type="button" class="pl-shot w-zoom" data-title="Google 廣告" aria-label="放大檢視:行事曆 App 畫面中的橫幅廣告"><img src="assets/placements/google-4.jpg" alt="行事曆 App 畫面中的橫幅廣告" width="1293" height="570" loading="lazy" decoding="async"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════ 服務流程 01–05 ════════════════════════ -->
+<section class="section" style="padding-top:0;">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <span class="rule"></span>
+      <span class="sec-num">02</span>
       <span class="sec-title">服務流程</span>
       <span class="rule"></span>
     </div>
@@ -436,7 +532,7 @@
   <div class="wrap reveal">
     <div class="sec-head">
       <span class="rule"></span>
-      <span class="sec-num">02</span>
+      <span class="sec-num">03</span>
       <span class="sec-title">跨產業實戰紀錄</span>
       <span class="rule"></span>
     </div>
@@ -642,7 +738,7 @@
   <div class="wrap reveal">
     <div class="sec-head">
       <span class="rule"></span>
-      <span class="sec-num">03</span>
+      <span class="sec-num">04</span>
       <span class="sec-title">作品範例</span>
       <span class="rule"></span>
     </div>
